@@ -17,3 +17,9 @@ def convert_to_grayscale(image):
 def create_binary_image(gray):
 	_, binary = cv2.threshold(gray, 200, 255, cv2.THRESH_BINARY_INV)
 	return binary
+
+# crop the image
+def crop_image(image, y_start, y_end, x_start, x_end, path):
+	roi = image[y_start:y_end, x_start:x_end]
+	cv2.imwrite(path, roi)
+	return roi
